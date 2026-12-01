@@ -19,23 +19,7 @@ Built on BLAS (Apple Accelerate framework on macOS) for high-performance matrix 
   - **macOS**: Apple Accelerate (built-in)
   - **Linux**: OpenBLAS + LAPACK (`sudo apt-get install libopenblas-dev liblapack-dev`)
 
-## Platform Configuration
-
-Add the appropriate link flags to your package's `moon.pkg`:
-
-**macOS:**
-```
-options(
-  link: { "native": { "cc-link-flags": "-framework Accelerate" } },
-)
-```
-
-**Linux:**
-```
-options(
-  link: { "native": { "cc-link-flags": "-lopenblas -llapack -lm" } },
-)
-```
+The module supplies the native link flags for Apple Accelerate or OpenBLAS and LAPACK.
 
 ## Installation
 

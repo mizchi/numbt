@@ -16,7 +16,7 @@ extern "C" fn numbt_vadd(
   a : FixedArray[Byte],
   b : FixedArray[Byte],
   out : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vadd"
 
 ///|
@@ -25,7 +25,7 @@ extern "C" fn numbt_vsub(
   a : FixedArray[Byte],
   b : FixedArray[Byte],
   out : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vsub"
 
 ///|
@@ -34,7 +34,7 @@ extern "C" fn numbt_vmul(
   a : FixedArray[Byte],
   b : FixedArray[Byte],
   out : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vmul"
 
 ///|
@@ -43,7 +43,7 @@ extern "C" fn numbt_vdiv(
   a : FixedArray[Byte],
   b : FixedArray[Byte],
   out : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vdiv"
 
 ///|
@@ -52,7 +52,7 @@ extern "C" fn numbt_vsadd(
   x : FixedArray[Byte],
   scalar : Float,
   out : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vsadd"
 
 ///|
@@ -61,7 +61,7 @@ extern "C" fn numbt_vsmul(
   x : FixedArray[Byte],
   scalar : Float,
   out : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vsmul"
 
 ///|
@@ -69,7 +69,7 @@ extern "C" fn numbt_vsmul(
 extern "C" fn numbt_vsve(
   x : FixedArray[Byte],
   out_ptr : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vsve"
 
 ///|
@@ -77,7 +77,7 @@ extern "C" fn numbt_vsve(
 extern "C" fn numbt_vmeanv(
   x : FixedArray[Byte],
   out_ptr : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vmeanv"
 
 ///|
@@ -85,7 +85,7 @@ extern "C" fn numbt_vmeanv(
 extern "C" fn numbt_vmaxv(
   x : FixedArray[Byte],
   out_ptr : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vmaxv"
 
 ///|
@@ -93,5 +93,5 @@ extern "C" fn numbt_vmaxv(
 extern "C" fn numbt_vminv(
   x : FixedArray[Byte],
   out_ptr : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vminv"
