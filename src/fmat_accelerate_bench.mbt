@@ -8,7 +8,7 @@
 /// the FFI byte-encoding hop; here both paths skip that hop.
 
 ///|
-fn make_fmat(n : Int, seed : Int) -> LapackMat {
+fn make_fmat(n : Int32, seed : Int32) -> LapackMat {
   let arr : Array[Float] = Array::make(n * n, Float::from_int(0))
   let mut x = seed
   for i = 0; i < n * n; i = i + 1 {

@@ -4,18 +4,18 @@
 
 ///|
 #borrow(data)
-extern "C" fn numbt_vsort_asc(data : FixedArray[Byte], n : Int) -> Unit = "numbt_vsort_asc"
+extern "C" fn numbt_vsort_asc(data : FixedArray[Byte], n : Int32) -> Unit = "numbt_vsort_asc"
 
 ///|
 #borrow(data)
-extern "C" fn numbt_vsort_desc(data : FixedArray[Byte], n : Int) -> Unit = "numbt_vsort_desc"
+extern "C" fn numbt_vsort_desc(data : FixedArray[Byte], n : Int32) -> Unit = "numbt_vsort_desc"
 
 ///|
 #borrow(src, dst)
 extern "C" fn numbt_vexp(
   src : FixedArray[Byte],
   dst : FixedArray[Byte],
-  n : Int,
+  n : Int32,
 ) -> Unit = "numbt_vexp"
 
 ///|
@@ -24,32 +24,32 @@ extern "C" fn numbt_outer(
   a : FixedArray[Byte],
   b : FixedArray[Byte],
   out : FixedArray[Byte],
-  m : Int,
-  n : Int,
+  m : Int32,
+  n : Int32,
 ) -> Unit = "numbt_outer"
 
 ///|
-extern "C" fn numbt_seed(seed : Int) -> Unit = "numbt_seed"
+extern "C" fn numbt_seed(seed : Int32) -> Unit = "numbt_seed"
 
 ///|
 #borrow(out)
-extern "C" fn numbt_rand(out : FixedArray[Byte], n : Int) -> Unit = "numbt_rand"
+extern "C" fn numbt_rand(out : FixedArray[Byte], n : Int32) -> Unit = "numbt_rand"
 
 ///|
 #borrow(out)
-extern "C" fn numbt_randn(out : FixedArray[Byte], n : Int) -> Unit = "numbt_randn"
+extern "C" fn numbt_randn(out : FixedArray[Byte], n : Int32) -> Unit = "numbt_randn"
 
 ///|
 #borrow(a)
-extern "C" fn numbt_inv(a : FixedArray[Byte], n : Int) -> Int = "numbt_inv"
+extern "C" fn numbt_inv(a : FixedArray[Byte], n : Int32) -> Int32 = "numbt_inv"
 
 ///|
 #borrow(a, b)
 extern "C" fn numbt_solve(
   a : FixedArray[Byte],
   b : FixedArray[Byte],
-  n : Int,
-) -> Int = "numbt_solve"
+  n : Int32,
+) -> Int32 = "numbt_solve"
 
 ///|
 #borrow(a, u, s, vt)
@@ -58,21 +58,21 @@ extern "C" fn numbt_svd(
   u : FixedArray[Byte],
   s : FixedArray[Byte],
   vt : FixedArray[Byte],
-  m : Int,
-  n : Int,
-) -> Int = "numbt_svd"
+  m : Int32,
+  n : Int32,
+) -> Int32 = "numbt_svd"
 
 ///|
 #borrow(a, w)
 extern "C" fn numbt_eig_symmetric(
   a : FixedArray[Byte],
   w : FixedArray[Byte],
-  n : Int,
-) -> Int = "numbt_eig_symmetric"
+  n : Int32,
+) -> Int32 = "numbt_eig_symmetric"
 
 ///|
 #borrow(a)
-extern "C" fn numbt_cholesky(a : FixedArray[Byte], n : Int) -> Int = "numbt_cholesky"
+extern "C" fn numbt_cholesky(a : FixedArray[Byte], n : Int32) -> Int32 = "numbt_cholesky"
 
 ///|
 #borrow(a, q, r)
@@ -80,26 +80,26 @@ extern "C" fn numbt_qr(
   a : FixedArray[Byte],
   q : FixedArray[Byte],
   r : FixedArray[Byte],
-  m : Int,
-  n : Int,
-) -> Int = "numbt_qr"
+  m : Int32,
+  n : Int32,
+) -> Int32 = "numbt_qr"
 
 ///|
 #borrow(a, det)
 extern "C" fn numbt_det(
   a : FixedArray[Byte],
   det : FixedArray[Byte],
-  n : Int,
-) -> Int = "numbt_det"
+  n : Int32,
+) -> Int32 = "numbt_det"
 
 ///|
 #borrow(a, b)
 extern "C" fn numbt_lstsq(
   a : FixedArray[Byte],
   b : FixedArray[Byte],
-  m : Int,
-  n : Int,
-) -> Int = "numbt_lstsq"
+  m : Int32,
+  n : Int32,
+) -> Int32 = "numbt_lstsq"
 
 ///|
 fn float_arr_to_bytes(arr : Array[Float]) -> FixedArray[Byte] {
@@ -115,7 +115,7 @@ fn float_arr_to_bytes(arr : Array[Float]) -> FixedArray[Byte] {
 }
 
 ///|
-fn bytes_to_float_arr(bytes : FixedArray[Byte], count : Int) -> Array[Float] {
+fn bytes_to_float_arr(bytes : FixedArray[Byte], count : Int32) -> Array[Float] {
   let arr : Array[Float] = Array::make(count, Float::from_int(0))
   for i in 0..<count {
     let bits = bytes[i * 4].to_int() |
@@ -138,22 +138,22 @@ fn bytes_to_float_arr(bytes : FixedArray[Byte], count : Int) -> Array[Float] {
 /// Convert from Mat using `fmat_from_mat`, back to Mat using `fmat_to_mat`.
 pub struct LapackMat {
   data : FixedArray[Byte]
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
 }
 
 // Note: FMat has been renamed to LapackMat for clarity.
 // The old name is kept as a deprecated alias in the documentation.
 
 ///|
-pub fn fmat_zeros(rows : Int, cols : Int) -> LapackMat {
-  { data: FixedArray::make(rows * cols * 4, b'\x00'), rows, cols }
+pub fn fmat_zeros(rows : Int32, cols : Int32) -> LapackMat {
+  { data: FixedArray::make(rows * cols * 4, b'\x00'), rows, cols, }
 }
 
 ///|
 pub fn fmat_from_mat(m : Mat) -> LapackMat {
   let bytes = float_arr_to_bytes(m.data)
-  { data: bytes, rows: m.rows, cols: m.cols }
+  { data: bytes, rows: m.rows, cols: m.cols, }
 }
 
 ///|
@@ -168,16 +168,16 @@ pub fn fmat_clone(fm : LapackMat) -> LapackMat {
   for i = 0; i < fm.data.length(); i = i + 1 {
     new_data[i] = fm.data[i]
   }
-  { data: new_data, rows: fm.rows, cols: fm.cols }
+  { data: new_data, rows: fm.rows, cols: fm.cols, }
 }
 
 ///|
-pub fn fmat_rows(fm : LapackMat) -> Int {
+pub fn fmat_rows(fm : LapackMat) -> Int32 {
   fm.rows
 }
 
 ///|
-pub fn fmat_cols(fm : LapackMat) -> Int {
+pub fn fmat_cols(fm : LapackMat) -> Int32 {
   fm.cols
 }
 
@@ -202,7 +202,7 @@ pub fn fmat_solve(a : LapackMat, b : FixedArray[Byte]) -> Bool {
 
 ///|
 /// Create LapackMat identity matrix
-pub fn fmat_eye(n : Int) -> LapackMat {
+pub fn fmat_eye(n : Int32) -> LapackMat {
   let fm = fmat_zeros(n, n)
   let one_bits = (1.0 : Float).reinterpret_as_int()
   for i = 0; i < n; i = i + 1 {
@@ -217,11 +217,11 @@ pub fn fmat_eye(n : Int) -> LapackMat {
 
 ///|
 /// Create LapackMat from random values
-pub fn fmat_randn(rows : Int, cols : Int) -> LapackMat {
+pub fn fmat_randn(rows : Int32, cols : Int32) -> LapackMat {
   let n = rows * cols
   let data : FixedArray[Byte] = FixedArray::make(n * 4, b'\x00')
   numbt_randn(data, n)
-  { data, rows, cols }
+  { data, rows, cols, }
 }
 
 ///|
@@ -231,9 +231,9 @@ extern "C" fn numbt_sgemm(
   a : FixedArray[Byte],
   b : FixedArray[Byte],
   c : FixedArray[Byte],
-  m : Int,
-  n : Int,
-  k : Int,
+  m : Int32,
+  n : Int32,
+  k : Int32,
 ) -> Unit = "numbt_sgemm"
 
 ///|
@@ -414,13 +414,13 @@ pub fn fmat_transpose(a : LapackMat) -> LapackMat {
 
 ///|
 /// Helper: create FixedArray[Byte] for n floats
-fn fvec_zeros(n : Int) -> FixedArray[Byte] {
+fn fvec_zeros(n : Int32) -> FixedArray[Byte] {
   FixedArray::make(n * 4, b'\x00')
 }
 
 ///|
 /// Helper: read float from FixedArray[Byte] at index i
-fn fvec_get(data : FixedArray[Byte], i : Int) -> Float {
+fn fvec_get(data : FixedArray[Byte], i : Int32) -> Float {
   let idx = i * 4
   let bits = data[idx].to_int() |
     (data[idx + 1].to_int() << 8) |
@@ -431,7 +431,7 @@ fn fvec_get(data : FixedArray[Byte], i : Int) -> Float {
 
 ///|
 /// Helper: set float in FixedArray[Byte] at index i
-fn fvec_set(data : FixedArray[Byte], i : Int, v : Float) -> Unit {
+fn fvec_set(data : FixedArray[Byte], i : Int32, v : Float) -> Unit {
   let idx = i * 4
   let bits = v.reinterpret_as_int()
   data[idx] = (bits & 0xFF).to_byte()
@@ -442,7 +442,7 @@ fn fvec_set(data : FixedArray[Byte], i : Int, v : Float) -> Unit {
 
 ///|
 /// Helper: convert FixedArray[Byte] to Vec
-fn fvec_to_vec(data : FixedArray[Byte], n : Int) -> Vec {
+fn fvec_to_vec(data : FixedArray[Byte], n : Int32) -> Vec {
   let arr = bytes_to_float_arr(data, n)
   vec_from_array(arr)
 }
@@ -569,19 +569,19 @@ pub fn fmat_lstsq(a : LapackMat, b : Vec) -> Vec? {
 ///|
 pub struct Vec {
   data : Array[Float]
-  offset : Int
-  len : Int
+  offset : Int32
+  len : Int32
 }
 
 ///|
 pub struct Mat {
   data : Array[Float]
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
 }
 
 ///|
-fn vec_check_range(data : Array[Float], offset : Int, len : Int) -> Unit {
+fn vec_check_range(data : Array[Float], offset : Int32, len : Int32) -> Unit {
   if offset < 0 || len < 0 || offset + len > data.length() {
     panic()
   }
@@ -602,9 +602,9 @@ fn vec_check_non_empty(vec : Vec) -> Unit {
 }
 
 ///|
-pub fn vec_view(data : Array[Float], offset : Int, len : Int) -> Vec {
+pub fn vec_view(data : Array[Float], offset : Int32, len : Int32) -> Vec {
   vec_check_range(data, offset, len)
-  { data, offset, len }
+  { data, offset, len, }
 }
 
 ///|
@@ -613,7 +613,7 @@ pub fn vec_from_array(data : Array[Float]) -> Vec {
 }
 
 ///|
-pub fn vec_new(len : Int, value : Float) -> Vec {
+pub fn vec_new(len : Int32, value : Float) -> Vec {
   if len < 0 {
     panic()
   }
@@ -621,18 +621,18 @@ pub fn vec_new(len : Int, value : Float) -> Vec {
 }
 
 ///|
-pub fn vec_zeros(len : Int) -> Vec {
+pub fn vec_zeros(len : Int32) -> Vec {
   vec_new(len, Float::from_int(0))
 }
 
 ///|
-pub fn vec_ones(len : Int) -> Vec {
+pub fn vec_ones(len : Int32) -> Vec {
   vec_new(len, Float::from_int(1))
 }
 
 ///|
 /// Create vec from initializer function: out[i] = f(i)
-pub fn vec_from_fn(len : Int, f : (Int) -> Float) -> Vec {
+pub fn vec_from_fn(len : Int32, f : (Int32) -> Float) -> Vec {
   if len < 0 {
     panic()
   }
@@ -654,7 +654,7 @@ pub fn vec_arange(start : Float, stop : Float, step : Float) -> Vec {
 
 ///|
 /// Create vec like numpy.linspace: num evenly spaced values in [start, stop]
-pub fn vec_linspace(start : Float, stop : Float, num : Int) -> Vec {
+pub fn vec_linspace(start : Float, stop : Float, num : Int32) -> Vec {
   if num <= 0 {
     panic()
   }
@@ -666,17 +666,17 @@ pub fn vec_linspace(start : Float, stop : Float, num : Int) -> Vec {
 }
 
 ///|
-pub fn vec_len(vec : Vec) -> Int {
+pub fn vec_len(vec : Vec) -> Int32 {
   vec.len
 }
 
 ///|
-pub fn vec_at(vec : Vec, index : Int) -> Float {
+pub fn vec_at(vec : Vec, index : Int32) -> Float {
   vec.data[vec.offset + index]
 }
 
 ///|
-pub fn vec_set(vec : Vec, index : Int, value : Float) -> Unit {
+pub fn vec_set(vec : Vec, index : Int32, value : Float) -> Unit {
   vec.data[vec.offset + index] = value
 }
 
@@ -796,7 +796,7 @@ pub fn vec_max(vec : Vec) -> Float {
 }
 
 ///|
-pub fn vec_argmax(vec : Vec) -> Int {
+pub fn vec_argmax(vec : Vec) -> Int32 {
   vec_check_non_empty(vec)
   let mut max = vec_at(vec, 0)
   let mut index = 0
@@ -824,7 +824,7 @@ pub fn vec_min(vec : Vec) -> Float {
 }
 
 ///|
-pub fn vec_argmin(vec : Vec) -> Int {
+pub fn vec_argmin(vec : Vec) -> Int32 {
   vec_check_non_empty(vec)
   let mut min = vec_at(vec, 0)
   let mut index = 0
@@ -1085,7 +1085,7 @@ pub fn softmax_into(input~ : Vec, output~ : Vec) -> Unit {
 }
 
 ///|
-pub fn cross_entropy_loss(probs : Vec, label : Int) -> Float {
+pub fn cross_entropy_loss(probs : Vec, label : Int32) -> Float {
   let eps = Float::from_int(1) / Float::from_int(1000000)
   let p = vec_at(probs, label) + eps
   -@math.lnf(p)
@@ -1116,14 +1116,14 @@ fn mat_check_same_shape(a : Mat, b : Mat) -> Unit {
 }
 
 ///|
-pub fn mat_view(data : Array[Float], rows : Int, cols : Int) -> Mat {
-  let mat : Mat = { data, rows, cols }
+pub fn mat_view(data : Array[Float], rows : Int32, cols : Int32) -> Mat {
+  let mat : Mat = { data, rows, cols, }
   mat_check_shape(mat, data)
   mat
 }
 
 ///|
-pub fn mat_new(rows : Int, cols : Int, value : Float) -> Mat {
+pub fn mat_new(rows : Int32, cols : Int32, value : Float) -> Mat {
   if rows <= 0 || cols <= 0 {
     panic()
   }
@@ -1131,17 +1131,17 @@ pub fn mat_new(rows : Int, cols : Int, value : Float) -> Mat {
 }
 
 ///|
-pub fn mat_zeros(rows : Int, cols : Int) -> Mat {
+pub fn mat_zeros(rows : Int32, cols : Int32) -> Mat {
   mat_new(rows, cols, Float::from_int(0))
 }
 
 ///|
-pub fn mat_ones(rows : Int, cols : Int) -> Mat {
+pub fn mat_ones(rows : Int32, cols : Int32) -> Mat {
   mat_new(rows, cols, Float::from_int(1))
 }
 
 ///|
-pub fn mat_eye(n : Int) -> Mat {
+pub fn mat_eye(n : Int32) -> Mat {
   if n <= 0 {
     panic()
   }
@@ -1153,22 +1153,22 @@ pub fn mat_eye(n : Int) -> Mat {
 }
 
 ///|
-pub fn mat_rows(mat : Mat) -> Int {
+pub fn mat_rows(mat : Mat) -> Int32 {
   mat.rows
 }
 
 ///|
-pub fn mat_cols(mat : Mat) -> Int {
+pub fn mat_cols(mat : Mat) -> Int32 {
   mat.cols
 }
 
 ///|
-pub fn mat_at(mat : Mat, row : Int, col : Int) -> Float {
+pub fn mat_at(mat : Mat, row : Int32, col : Int32) -> Float {
   mat.data[row * mat.cols + col]
 }
 
 ///|
-pub fn mat_set(mat : Mat, row : Int, col : Int, value : Float) -> Unit {
+pub fn mat_set(mat : Mat, row : Int32, col : Int32, value : Float) -> Unit {
   mat.data[row * mat.cols + col] = value
 }
 
@@ -1198,7 +1198,7 @@ pub fn mat_clone(mat : Mat) -> Mat {
 
 ///|
 /// Get row as Vec (view into original data)
-pub fn mat_row(mat : Mat, row : Int) -> Vec {
+pub fn mat_row(mat : Mat, row : Int32) -> Vec {
   vec_view(mat.data, row * mat.cols, mat.cols)
 }
 
@@ -1620,7 +1620,7 @@ pub fn vec_minimum(a : Vec, b : Vec) -> Vec {
 
 ///|
 /// Create a slice of vec [start, end)
-pub fn vec_slice(v : Vec, start : Int, end : Int) -> Vec {
+pub fn vec_slice(v : Vec, start : Int32, end : Int32) -> Vec {
   if start < 0 || end > v.len || start >= end {
     panic()
   }
@@ -1635,7 +1635,7 @@ pub fn mat_flatten(mat : Mat) -> Vec {
 
 ///|
 /// Reshape vec to mat (must have matching element count)
-pub fn vec_reshape(v : Vec, rows : Int, cols : Int) -> Mat {
+pub fn vec_reshape(v : Vec, rows : Int32, cols : Int32) -> Mat {
   if rows * cols != v.len {
     panic()
   }
@@ -1922,9 +1922,9 @@ pub fn batch_matmul(
   input : Array[Float],
   weight : Array[Float],
   out : Array[Float],
-  batch : Int,
-  in_dim : Int,
-  out_dim : Int,
+  batch : Int32,
+  in_dim : Int32,
+  out_dim : Int32,
 ) -> Unit {
   @blas.sgemm(input, weight, out, batch, out_dim, in_dim)
 }
@@ -1936,9 +1936,9 @@ pub fn batch_matmul_bias(
   weight : Array[Float],
   bias : Array[Float],
   out : Array[Float],
-  batch : Int,
-  in_dim : Int,
-  out_dim : Int,
+  batch : Int32,
+  in_dim : Int32,
+  out_dim : Int32,
 ) -> Unit {
   batch_matmul(input, weight, out, batch, in_dim, out_dim)
   for b = 0; b < batch; b = b + 1 {
@@ -1955,9 +1955,9 @@ pub fn batch_matmul_bias_relu(
   weight : Array[Float],
   bias : Array[Float],
   out : Array[Float],
-  batch : Int,
-  in_dim : Int,
-  out_dim : Int,
+  batch : Int32,
+  in_dim : Int32,
+  out_dim : Int32,
 ) -> Unit {
   batch_matmul(input, weight, out, batch, in_dim, out_dim)
   for b = 0; b < batch; b = b + 1 {
@@ -1996,10 +1996,10 @@ pub fn vec_sort_desc(v : Vec) -> Vec {
 
 ///|
 fn argsort_quicksort(
-  indices : Array[Int],
+  indices : Array[Int32],
   values : Vec,
-  lo : Int,
-  hi : Int,
+  lo : Int32,
+  hi : Int32,
   ascending : Bool,
 ) -> Unit {
   if lo < hi {
@@ -2011,12 +2011,12 @@ fn argsort_quicksort(
 
 ///|
 fn argsort_partition(
-  indices : Array[Int],
+  indices : Array[Int32],
   values : Vec,
-  lo : Int,
-  hi : Int,
+  lo : Int32,
+  hi : Int32,
   ascending : Bool,
-) -> Int {
+) -> Int32 {
   let pivot_val = vec_at(values, indices[hi])
   let mut i = lo - 1
   for j = lo; j < hi; j = j + 1 {
@@ -2040,7 +2040,7 @@ fn argsort_partition(
 
 ///|
 /// Return indices that would sort the vector (ascending)
-pub fn vec_argsort(v : Vec) -> Array[Int] {
+pub fn vec_argsort(v : Vec) -> Array[Int32] {
   let n = v.len
   let indices = Array::makei(n, fn(i) { i })
   if n > 1 {
@@ -2051,7 +2051,7 @@ pub fn vec_argsort(v : Vec) -> Array[Int] {
 
 ///|
 /// Return indices that would sort the vector (descending)
-pub fn vec_argsort_desc(v : Vec) -> Array[Int] {
+pub fn vec_argsort_desc(v : Vec) -> Array[Int32] {
   let n = v.len
   let indices = Array::makei(n, fn(i) { i })
   if n > 1 {
@@ -2066,8 +2066,8 @@ pub fn vec_argsort_desc(v : Vec) -> Array[Int] {
 
 ///|
 /// Return indices of non-zero elements
-pub fn vec_nonzero(v : Vec) -> Array[Int] {
-  let indices : Array[Int] = []
+pub fn vec_nonzero(v : Vec) -> Array[Int32] {
+  let indices : Array[Int32] = []
   let zero = Float::from_int(0)
   for i = 0; i < v.len; i = i + 1 {
     if vec_at(v, i) != zero {
@@ -2336,7 +2336,7 @@ pub fn mat_hstack(mats : Array[Mat]) -> Mat {
 
 ///|
 /// Repeat vector n times
-pub fn vec_repeat(v : Vec, n : Int) -> Vec {
+pub fn vec_repeat(v : Vec, n : Int32) -> Vec {
   if n <= 0 {
     return vec_zeros(0)
   }
@@ -2351,7 +2351,7 @@ pub fn vec_repeat(v : Vec, n : Int) -> Vec {
 
 ///|
 /// Tile matrix: repeat along rows and columns
-pub fn mat_tile(m : Mat, rows_repeat : Int, cols_repeat : Int) -> Mat {
+pub fn mat_tile(m : Mat, rows_repeat : Int32, cols_repeat : Int32) -> Mat {
   if rows_repeat <= 0 || cols_repeat <= 0 {
     return mat_zeros(0, 0)
   }
@@ -2500,7 +2500,7 @@ pub fn vec_unique(v : Vec) -> Vec {
 ///|
 /// Binary search: find insertion point for value in sorted vector
 /// Returns index where value should be inserted to maintain sorted order
-pub fn vec_searchsorted(sorted : Vec, value : Float) -> Int {
+pub fn vec_searchsorted(sorted : Vec, value : Float) -> Int32 {
   let mut lo = 0
   let mut hi = sorted.len
   while lo < hi {
@@ -2516,7 +2516,7 @@ pub fn vec_searchsorted(sorted : Vec, value : Float) -> Int {
 
 ///|
 /// Binary search (right): find rightmost insertion point
-pub fn vec_searchsorted_right(sorted : Vec, value : Float) -> Int {
+pub fn vec_searchsorted_right(sorted : Vec, value : Float) -> Int32 {
   let mut lo = 0
   let mut hi = sorted.len
   while lo < hi {
@@ -2536,13 +2536,13 @@ pub fn vec_searchsorted_right(sorted : Vec, value : Float) -> Int {
 
 ///|
 /// Set random seed
-pub fn random_seed(seed : Int) -> Unit {
+pub fn random_seed(seed : Int32) -> Unit {
   numbt_seed(seed)
 }
 
 ///|
 /// Generate vector of uniform random values in [0, 1)
-pub fn vec_rand(n : Int) -> Vec {
+pub fn vec_rand(n : Int32) -> Vec {
   let bytes : FixedArray[Byte] = FixedArray::make(n * 4, b'\x00')
   numbt_rand(bytes, n)
   let arr = bytes_to_float_arr(bytes, n)
@@ -2551,7 +2551,7 @@ pub fn vec_rand(n : Int) -> Vec {
 
 ///|
 /// Generate vector of standard normal random values (mean=0, std=1)
-pub fn vec_randn(n : Int) -> Vec {
+pub fn vec_randn(n : Int32) -> Vec {
   let bytes : FixedArray[Byte] = FixedArray::make(n * 4, b'\x00')
   numbt_randn(bytes, n)
   let arr = bytes_to_float_arr(bytes, n)
@@ -2560,7 +2560,7 @@ pub fn vec_randn(n : Int) -> Vec {
 
 ///|
 /// Generate matrix of uniform random values in [0, 1)
-pub fn mat_rand(rows : Int, cols : Int) -> Mat {
+pub fn mat_rand(rows : Int32, cols : Int32) -> Mat {
   let n = rows * cols
   let bytes : FixedArray[Byte] = FixedArray::make(n * 4, b'\x00')
   numbt_rand(bytes, n)
@@ -2570,7 +2570,7 @@ pub fn mat_rand(rows : Int, cols : Int) -> Mat {
 
 ///|
 /// Generate matrix of standard normal random values
-pub fn mat_randn(rows : Int, cols : Int) -> Mat {
+pub fn mat_randn(rows : Int32, cols : Int32) -> Mat {
   let n = rows * cols
   let bytes : FixedArray[Byte] = FixedArray::make(n * 4, b'\x00')
   numbt_randn(bytes, n)

@@ -1,0 +1,18 @@
+----
+import {
+  "moonbitlang/core/env",
+}
+----
+
+///|
+fn main {
+  let flags = if @env.get_env_var("MOON_HOST_OS") is Some("macos") {
+    "-framework Accelerate"
+  } else {
+    "-lopenblas -llapack -lm"
+  }
+  let config : Json = {
+    "link_configs": [{ "package": "mizchi/numbt", "link_flags": flags }],
+  }
+  println(config.stringify())
+}

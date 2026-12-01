@@ -19,3 +19,9 @@ description = "NumPy-style numerical computing library for MoonBit"
 source = "src"
 
 preferred_target = "native"
+
+supported_targets = "native"
+
+options(
+  "--moonbit-unstable-prebuild": "scripts/native-link.mbtx",
+)
